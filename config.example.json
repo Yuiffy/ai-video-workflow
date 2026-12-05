@@ -1,5 +1,21 @@
 {
   "output_dir": "outputs",
+  "video_provider": "dreamina",
+  "minimax_h3": {
+    "backend": "tela",
+    "base_url": "http://127.0.0.1:8188",
+    "width": 512,
+    "height": 288,
+    "duration": 2,
+    "seed": 1785744058,
+    "timeout_seconds": 7200,
+    "poll_seconds": 5
+  },
+  "tela_image": {
+    "width": 1024,
+    "height": 1024,
+    "references": []
+  },
   "ffmpeg_bin": "ffmpeg",
   "ffprobe_bin": "ffprobe",
   "rvc": {

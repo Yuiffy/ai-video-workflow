@@ -17,6 +17,29 @@ class VoiceSpec(BaseModel):
     pitch: int | None = Field(default=None, ge=-24, le=24)
 
 
+class TelaReference(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    path: str
+    size: str = ""
+
+
+class TelaShot(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    first_frame: str | None = None
+    last_frame: str | None = None
+    references: list[TelaReference] | None = None
+    width: int | None = None
+    height: int | None = None
+    duration: float | None = None
+    seed: int | None = None
+    steps: int | None = None
+    profile: Literal["turbo", "base"] | None = None
+    audio: Literal["generate", "none", "forced"] | None = None
+    cfg: float | None = None
+    negative: str | None = None
+    crf: int | None = None
+
+
 class Scene(BaseModel):
     model_config = ConfigDict(extra="forbid")
     id: str = Field(pattern=r"^[a-zA-Z0-9][a-zA-Z0-9_-]*$")
@@ -29,6 +52,7 @@ class Scene(BaseModel):
     image_prompt: str | None = None
     generate_video: bool = True
     motion_plan: str | None = None
+    tela: TelaShot | None = None
 
 
 class Project(BaseModel):
@@ -41,6 +65,7 @@ class Project(BaseModel):
     ppt: str
     storyboard: str | None = None
     output: str = "outputs"
+    video_provider: Literal["dreamina", "minimax_h3"] | None = None
     scenes: list[Scene] = Field(min_length=1)
 
     @model_validator(mode="after")
@@ -58,6 +83,12 @@ class Project(BaseModel):
             if data.get(key):
                 data[key] = str((base / data[key]).resolve())
         for scene in data["scenes"]:
+            tela = scene.get("tela") or {}
+            for key in ("first_frame", "last_frame"):
+                if tela.get(key):
+                    tela[key] = str((base / tela[key]).resolve())
+            for item in tela.get("references") or []:
+                item["path"] = str((base / item["path"]).resolve())
             if scene.get("motion_plan"):
                 scene["motion_plan"] = str((base / scene["motion_plan"]).resolve())
             for key in ("source_audio", "reference_audio"):
@@ -67,7 +98,7 @@ class Project(BaseModel):
 
 
 class StageRecord(BaseModel):
-    stage: Literal["plan", "voice", "ppt", "jimeng", "render"]
+    stage: Literal["plan", "voice", "ppt", "jimeng", "minimax_h3", "render"]
     status: Literal["planned", "running", "done", "skipped", "failed"]
     detail: dict = Field(default_factory=dict)
 

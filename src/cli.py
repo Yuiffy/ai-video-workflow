@@ -9,10 +9,12 @@ from pathlib import Path
 from filelock import FileLock
 
 from .jimeng_cli import JimengCli
+from .minimax_h3 import MiniMaxH3
 from .media import concat_audio
 from .pipeline import Pipeline
 from .render import render_project
 from .storage import read_json
+from .tela import Tela
 
 
 def load_config(path: Path | None) -> dict:
@@ -29,6 +31,13 @@ def load_config(path: Path | None) -> dict:
         config["jimeng"]["executable"] = os.environ["DREAMINA_CLI"]
     if os.environ.get("RVC_BASE_URL"):
         config["rvc"].update(mode="http", base_url=os.environ["RVC_BASE_URL"])
+    for section in ("minimax_h3", "tela_image"):
+        media = config.get(section, {})
+        for key in ("first_frame", "last_frame"):
+            if media.get(key):
+                media[key] = str((path.resolve().parent / media[key]).resolve())
+        for item in media.get("references", []):
+            item["path"] = str((path.resolve().parent / item["path"]).resolve())
     for key in ("images", "audio_references"):
         config["jimeng"][key] = [str((path.resolve().parent / item).resolve())
                                  for item in config["jimeng"].get(key, [])]
@@ -65,20 +74,28 @@ def doctor(config: dict) -> dict:
         health = {"runtime": Path(voice.get("runtime_python", "")).is_file(),
                   "weights": (rvc_root / "assets/weights" / voice.get("model", "")).is_file(),
                   "index": not voice.get("index") or Path(voice["index"]).is_file()}
-    return {"tools": tools, "voice": health}
+    local = config.get("minimax_h3", {})
+    h3 = MiniMaxH3(local) if local.get("backend") == "comfyui" else Tela(local)
+    return {"tools": tools, "voice": health, "video_provider": config.get("video_provider", "dreamina"),
+            "minimax_h3": h3.health()}
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="AI video: Dreamina + web diagrams + local TTS/RVC")
+    parser = argparse.ArgumentParser(description="AI video: Dreamina / local MiniMax H3 + web diagrams + local TTS/RVC")
     parser.add_argument("command", choices=["plan", "doctor", "status", "voice", "audio", "jimeng",
-                                          "poll", "adopt", "record", "render", "run"])
+                                          "video", "image", "minimax", "poll", "adopt", "record", "render", "run"])
     parser.add_argument("project", type=Path, nargs="?")
     parser.add_argument("--config", type=Path)
     parser.add_argument("--dry-run", action="store_true", help="Plan only; never call providers")
     parser.add_argument("--scene")
+    parser.add_argument("--video-provider", choices=["dreamina", "minimax_h3"])
     parser.add_argument("--submit-id", help="adopt an already submitted Dreamina job")
     args = parser.parse_args()
     config = load_config(args.config)
+    if args.video_provider:
+        config["video_provider_override"] = args.video_provider
+    if args.command in {"jimeng", "minimax"}:
+        config["video_provider_override"] = "dreamina" if args.command == "jimeng" else "minimax_h3"
     if args.command == "doctor":
         print(json.dumps(doctor(config), ensure_ascii=False, indent=2))
         return 0
@@ -87,7 +104,21 @@ def main() -> int:
     pipeline = Pipeline(args.project, config)
     pipeline.out.mkdir(parents=True, exist_ok=True)
     with FileLock(str(pipeline.out / ".pipeline.lock"), timeout=0):
-        if args.dry_run or args.command == "plan":
+        if args.command == "image":
+            for scene in pipeline.scenes(args.scene):
+                client = pipeline.h3_client(scene, still=True)
+                prompt = scene.image_prompt or scene.visual
+                directory = pipeline.out / "tela_images" / scene.id
+                if args.dry_run:
+                    print(json.dumps(client.plan(prompt, directory, scene.id, still=True), ensure_ascii=False))
+                    continue
+                job = client.run(prompt, directory, scene.id, still=True)
+                if job["gen_status"] == "failed":
+                    raise RuntimeError(job["error"])
+                if not job["downloaded"]:
+                    return 2
+                print(job["videos"][0])
+        elif args.dry_run or args.command == "plan":
             print(f"plan: {pipeline.plan()}")
         elif args.command == "status":
             print(pipeline.manifest.model_dump_json(indent=2))
@@ -97,10 +128,10 @@ def main() -> int:
             files = [pipeline.out / "voice" / f"{s.id}.wav" for s in pipeline.project.scenes]
             print(concat_audio(config.get("ffmpeg_bin", "ffmpeg"), files,
                                pipeline.out / "voice" / f"{pipeline.project.id}-narration.wav"))
-        elif args.command in {"jimeng", "poll"}:
-            jobs = pipeline.generate_jimeng(False, args.scene, poll_only=args.command == "poll")
+        elif args.command in {"video", "minimax", "jimeng", "poll"}:
+            jobs = pipeline.generate_video(False, args.scene, poll_only=args.command == "poll")
             if not all(job.get("downloaded") for job in jobs):
-                print("Remote work remains pending. Resume with poll; no new submission is needed.")
+                print("Generation remains pending. Resume with poll using the same video provider; no new submission is needed.")
                 return 2
         elif args.command == "adopt":
             if not args.scene or not args.submit_id:
@@ -113,7 +144,7 @@ def main() -> int:
             print(render_project(pipeline, html_only=args.command == "record"))
         elif args.command == "run":
             pipeline.plan()
-            jobs = pipeline.generate_jimeng(False)
+            jobs = pipeline.generate_video(False)
             if not all(job.get("downloaded") for job in jobs):
                 print("Generation is pending. Resume this same run command later.")
                 return 2

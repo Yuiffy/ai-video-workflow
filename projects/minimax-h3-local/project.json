@@ -1,0 +1,17 @@
+{
+  "id": "minimax-h3-local",
+  "title": "本地 MiniMax H3 验证",
+  "script": "script.md",
+  "ppt": "slides.html",
+  "output": "F:/ai/video/workflow-outputs/minimax-h3-local",
+  "video_provider": "minimax_h3",
+  "scenes": [
+    {
+      "id": "robot",
+      "title": "清晨的机器人",
+      "duration": 2,
+      "narration": "小机器人在清晨的工作台上醒来，向镜头挥了挥手。",
+      "visual": "A cinematic close-up of a tiny brass robot waking on a wooden workbench at dawn. It looks around and waves once. Warm sunlight, realistic metal reflections, locked camera. Audio: soft mechanical chime, quiet servo movements, gentle morning room ambience. No text, subtitles or logos."
+    }
+  ]
+}

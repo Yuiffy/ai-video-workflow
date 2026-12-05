@@ -38,6 +38,13 @@ inspect action, hold, end and burned-caption frames before claiming improvement.
   new scenes. It resumes saved IDs. `poll` refreshes and downloads those IDs.
   Timeout or stale list_task state is not grounds for a paid resubmission.
   Recover uncertain submissions with `adopt --scene ID --submit-id ID`.
+- For local MiniMax H3 via Tela, start `tools/start_minimax_h3.ps1`; use `video`, `poll`,
+  `run` and `render` with `--video-provider minimax_h3`, or set the project's
+  `video_provider` to `minimax_h3`. `minimax` is a local-only generation shortcut.
+  Local jobs are separate from Dreamina jobs; keep the same provider when rendering.
+  The default 5080 profile caps shots at 2 seconds (56 frames), 512×288, 8 steps.
+  Use `image` for Tela stills when the user selects Tela. See `docs/tela.md` for
+  keyframes, references, parameters and storage.
 - Use `voice` for TTS → RVC. RVC is voice conversion, so do not describe it as
   an independent TTS model. A voice reference alone is not proof of output voice;
   use `already_target_voice` only for a confirmed input or chosen TTS voice.
