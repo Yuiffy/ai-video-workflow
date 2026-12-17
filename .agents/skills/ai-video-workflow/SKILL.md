@@ -5,6 +5,10 @@ description: Create narrated explainer videos with the AI Video Workflow reposit
 
 # AI Video Workflow
 
+## AI 漫剧与角色对白
+
+For character-driven shorts and selective redubbing, follow [the approved Long Winter C workflow](../../../projects/sui-longwinter/README.md). Keep the picture locked, preserve performances that work, and time replacement lines against the original speech. Use a fresh output directory and keep references, takes and renders local.
+
 Work from the repository root. Read README.md for commands and the selected
 project.json for scene order, narration and local inputs. For history videos,
 ground milestones in commits and the user's reference material; retain a source

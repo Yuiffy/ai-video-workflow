@@ -1,0 +1,97 @@
+{
+  "reference": "normal.wav",
+  "alpha": 0.42,
+  "lines": [
+    {
+      "id": "wake",
+      "text": "醒醒，广东到了。",
+      "seed": 303,
+      "emotion": null,
+      "factor": 1,
+      "mute": [
+        47.41,
+        49.21
+      ],
+      "start": 47.5,
+      "limit": 1.79
+    },
+    {
+      "id": "two",
+      "text": "比你那儿高两度。",
+      "seed": 202,
+      "emotion": "parent.wav",
+      "factor": 0.86,
+      "mute": [
+        52.21,
+        53.42
+      ],
+      "start": 52.26,
+      "limit": 1.34
+    },
+    {
+      "id": "stock",
+      "text": "先囤能烧的，再囤能吃的。咱俩得熬好几年呢。",
+      "seed": 303,
+      "emotion": "bright.wav",
+      "factor": 0.92,
+      "mute": [
+        59.03,
+        62.53
+      ],
+      "start": 59.05,
+      "limit": 3.65
+    },
+    {
+      "id": "heating",
+      "text": "那取暖呢？",
+      "seed": 303,
+      "emotion": "bright.wav",
+      "factor": 0.92,
+      "mute": [
+        69.89,
+        71.03
+      ],
+      "start": 69.94,
+      "limit": 1.34
+    },
+    {
+      "id": "burn",
+      "text": "真能烧啊？",
+      "seed": 202,
+      "emotion": "bright.wav",
+      "factor": 0.9,
+      "mute": [
+        80.72,
+        81.92
+      ],
+      "start": 80.75,
+      "limit": 1.27
+    },
+    {
+      "id": "slippers",
+      "text": "穿上吧，给你烘半天了。",
+      "seed": 202,
+      "emotion": "parent.wav",
+      "factor": 0.97,
+      "mute": [
+        87.2,
+        89.22
+      ],
+      "start": 87.25,
+      "limit": 2.14
+    },
+    {
+      "id": "okay",
+      "text": "行。",
+      "seed": 202,
+      "emotion": "parent.wav",
+      "factor": 1,
+      "mute": [
+        93.43,
+        94.04
+      ],
+      "start": 93.51,
+      "limit": 0.67
+    }
+  ]
+}

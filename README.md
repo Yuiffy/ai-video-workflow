@@ -1,5 +1,7 @@
 # AI Video Workflow
 
+[AI 漫剧制作与角色配音](projects/sui-longwinter/README.md) · 《长冬第一天》C 版的分镜、剪辑表、直播参考筛选与 IndexTTS 分场配音复现。
+
 新增：[本地配音工作台](docs/voice-studio.md)，默认使用 CosyVoice 3 日常聊天参考直接克隆旁白，可选 Fish Speech S2 Pro、IndexTTS 2.5 和 MiniMax 国内 API。使用 `tools/start_voice_studio.ps1` 启动配置与试听页面。
 
 新增：[本地 MiniMax H3 生图与视频](docs/tela.md)。视频可选 Dreamina 或本机 Tela。
