@@ -1,0 +1,106 @@
+{
+  "ffmpeg_bin": "ffmpeg",
+  "rvc": {
+    "base_url": "http://127.0.0.1:7898",
+    "tts_path": "/api/tts",
+    "convert_path": "/api/convert",
+    "speaker": "鹿饼",
+    "timeout_seconds": 180,
+    "mode": "http",
+    "runtime_python": "D:/workspace/fun/RVC/RVC20240604Nvidia50x0/runtime/python.exe",
+    "rvc_root": "D:/workspace/fun/RVC/RVC20240604Nvidia50x0",
+    "model": "D:/workspace/myrepo/ai-video-workflow/outputs/sui-voice-20260928/rvc/sui_v3_48k.pth",
+    "index": "D:/workspace/myrepo/ai-video-workflow/outputs/sui-voice-20260928/rvc/sui_v3_48k.index",
+    "index_sample_size": 65536,
+    "pitch": 1,
+    "tts_command": [
+      "{runtime_python}",
+      "{sapi_tts}",
+      "--voice",
+      "Microsoft Huihui",
+      "--text",
+      "{text}",
+      "--rate",
+      "{rate}",
+      "--output",
+      "{output}"
+    ],
+    "convert_command": [
+      "{runtime_python}",
+      "{rvc_bridge}",
+      "--rvc-root",
+      "{rvc_root}",
+      "--input",
+      "{input}",
+      "--output",
+      "{output}",
+      "--model",
+      "{model}",
+      "--index",
+      "{index}",
+      "--pitch",
+      "{pitch}"
+    ]
+  },
+  "jimeng": {
+    "executable": "C:/Users/yuiffy/bin/dreamina.exe",
+    "command": [
+      "multimodal2video",
+      "{images}",
+      "--model_version",
+      "{model}",
+      "--prompt",
+      "{prompt}",
+      "--ratio",
+      "{ratio}",
+      "--duration",
+      "{duration}",
+      "--video_resolution",
+      "{video_resolution}",
+      "--poll",
+      "60"
+    ],
+    "model": "seedance2.0mini",
+    "ratio": "9:16",
+    "duration": 10,
+    "video_resolution": "720p",
+    "poll": 60,
+    "images": [
+      "D:/files/Pictures/保存素材/VirtuaReal和PSP同事/岁己SUI小猫帽带饼干岁紫色外套双马尾.png",
+      "D:/files/Pictures/保存素材/小花帽/73913dc4ed291e630f765bd14bcd15cc1954091502.png"
+    ]
+  },
+  "recording": {
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "fps": 24
+  },
+  "ffprobe_bin": "D:/workspace/fun/RVC/RVC20240604Nvidia50x0/ffprobe.exe",
+  "render": {
+    "shot_seconds": 6,
+    "crf": 19,
+    "preset": "fast"
+  },
+  "tts": {
+    "provider": "cosy",
+    "settings_path": "D:\\workspace\\myrepo\\ai-video-workflow\\outputs\\voice-studio\\settings.json"
+  },
+  "video_provider": "dreamina",
+  "minimax_h3": {
+    "base_url": "http://127.0.0.1:8188",
+    "width": 512,
+    "height": 288,
+    "duration": 2,
+    "seed": 1785744058,
+    "timeout_seconds": 7200,
+    "poll_seconds": 5,
+    "backend": "tela"
+  },
+  "tela_image": {
+    "width": 1024,
+    "height": 1024,
+    "references": []
+  }
+}

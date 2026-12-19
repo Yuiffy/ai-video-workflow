@@ -1,6 +1,6 @@
 ---
 name: ai-video-workflow
-description: Create narrated explainer videos with the AI Video Workflow repository, mixing authored HTML diagrams, Dreamina shots and local TTS/RVC. Use for project histories, science explainers and generated-video assembly.
+description: Create narrated explainer videos or edit existing local recordings with the AI Video Workflow repository. Use for generated explainers, OBS recording trimming and joining, subtitles, and fast subtitle restyling with the user's danmaku-ts caption style.
 ---
 
 # AI Video Workflow
@@ -8,6 +8,15 @@ description: Create narrated explainer videos with the AI Video Workflow reposit
 ## AI 漫剧与角色对白
 
 For character-driven shorts and selective redubbing, follow [the approved Long Winter C workflow](../../../projects/sui-longwinter/README.md). Keep the picture locked, preserve performances that work, and time replacement lines against the original speech. Use a fresh output directory and keep references, takes and renders local.
+
+## Choose the work path first
+
+- **Existing OBS/local recordings:** follow [docs/recording-subtitles.md](../../../docs/recording-subtitles.md). Trim/join original media, reuse existing subtitles and edit timings, and apply the user's subtitle style. This path needs no generated footage, TTS, project.json, doctor or generation planning.
+- **Only changing subtitle size/font/style:** use that document's restyle shortcut. Reuse reviewed SRT and existing render commands; do not transcribe or re-investigate the whole video. Generate two representative preview frames, inspect them, then render once without adding a user-confirmation checkpoint.
+- **Upscaling low-resolution footage:** use [docs/video-enhancement.md](../../../docs/video-enhancement.md) and the optional `python -m src.video_enhance` command. Compare a short original/Lanczos/ULTRA sample first; add denoise/deblur only when texture survives review. Enhance individual SDR shots before joining and burning subtitles. Preserve frame rate/audio; treat frame generation and HDR as separate workflows.
+- **New narrated/generated explainers:** use the workflow below.
+
+## Narrated and generated explainers
 
 Work from the repository root. Read README.md for commands and the selected
 project.json for scene order, narration and local inputs. For history videos,

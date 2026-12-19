@@ -157,6 +157,10 @@ Codex 负责研究、写稿、分镜和网页设计；框架不额外绑定一�
 
 ## 验证与边界
 
+低分辨率 SDR 镜头可使用可选的 [NVIDIA 超分流程](docs/video-enhancement.md)，
+由 `python -m src.video_enhance` 逐帧处理后再拼接、烧字幕。该功能需要独立 CUDA 13
+环境，不改变普通生成/渲染的依赖；去噪、去模糊需先对照样片，补帧与 HDR 不默认启用。
+
 ```powershell
 python -m unittest discover -s tests -v
 ```
